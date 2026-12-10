@@ -25,7 +25,7 @@ public class DatabaseManager {
             e.printStackTrace();
         }
     }
-}
+
 
 public void saveOrder(String orderId, int customerId,String productId, int quantity) {
 
@@ -55,6 +55,7 @@ public void saveOrder(String orderId, int customerId,String productId, int quant
         
         e.printStackTrace();
     }
+}
 }
 
 
