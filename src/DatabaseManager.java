@@ -18,3 +18,10 @@ public class DatabaseManager {
 
             System.out.println("Customer saved: " + customerName);
 
+            } catch (SQLException e) {
+            System.out.println("Failed to save customer.");
+            e.printStackTrace();
+        }
+    }
+}
+
