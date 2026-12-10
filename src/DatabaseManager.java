@@ -21,9 +21,40 @@ public class DatabaseManager {
             } catch (SQLException e) {
 
             System.out.println("Failed to save customer.");
-            
+
             e.printStackTrace();
         }
     }
 }
+
+public void saveOrder(String orderId, int customerId,String productId, int quantity) {
+
+    String sql = "INSERT INTO orders " +
+
+                 "(order_id, customer_id, product_id, quantity, status) " +
+
+                 "VALUES (?, ?, ?, ?, ?)";
+
+    try (Connection connection = DatabaseConnection.getConnection();
+
+         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+        statement.setString(1, orderId);
+        statement.setInt(2, customerId);
+        statement.setString(3, productId);
+        statement.setInt(4, quantity);
+        statement.setString(5, "PENDING");
+
+        statement.executeUpdate();
+
+        System.out.println("Order saved: " + orderId);
+
+    } catch (SQLException e) {
+
+        System.out.println("Failed to save order: " + orderId);
+        
+        e.printStackTrace();
+    }
+}
+
 
