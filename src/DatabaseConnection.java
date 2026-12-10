@@ -7,4 +7,9 @@ public class DatabaseConnection {
 
     private static final String URL = "jdbc:mysql://localhost:3306/zodiacs_logistics";
     
+    private static final String USER = "zodiacs_app";
+
+    private static final String PASSWORD = "zodiacs@2029";
+    
+    
 }
