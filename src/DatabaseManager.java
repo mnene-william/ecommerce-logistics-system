@@ -3,28 +3,31 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class DatabaseManager {
+public int saveCustomer(String customerName) throws SQLException {
 
-    public void saveCustomer(String customerName) {
+    String sql = "INSERT INTO customers (customer_name) VALUES (?)";
 
-        String sql = "INSERT INTO customers (customer_name) VALUES (?)";
+    try (Connection connection = DatabaseConnection.getConnection();
+         PreparedStatement statement = connection.prepareStatement(
+                 sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        statement.setString(1, customerName);
+        statement.executeUpdate();
 
-             PreparedStatement statement = connection.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
+        try (java.sql.ResultSet result = statement.getGeneratedKeys()) {
 
-            statement.setString(1, customerName);
+            if (result.next()) {
+                int customerId = result.getInt(1);
 
-            statement.executeUpdate();
+                System.out.println("Customer saved with ID: " + customerId);
 
-            System.out.println("Customer saved: " + customerName);
-
-            } catch (SQLException e) {
-
-            System.out.println("Failed to save customer.");
-
-            e.printStackTrace();
+                return customerId;
+            }
         }
     }
+
+    throw new SQLException("Failed to retrieve generated customer ID.");
+}
 
 
 public void saveOrder(String orderId, int customerId,String productId, int quantity) {
