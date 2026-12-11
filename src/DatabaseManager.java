@@ -10,7 +10,7 @@ public class DatabaseManager {
 
         try (Connection connection = DatabaseConnection.getConnection();
 
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+             PreparedStatement statement = connection.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
             statement.setString(1, customerName);
 
