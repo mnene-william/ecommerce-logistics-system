@@ -11,6 +11,8 @@ public class Main {
    public static void main(String[] args){ 
     InventoryManager inventory = new InventoryManager();
 
+    DatabaseManager databaseManager = new DatabaseManager();
+
     BlockingQueue<CustomerOrder> warehouseQueue = new LinkedBlockingQueue<>();
 
     BlockingQueue<CustomerOrder> deliveryQueue = new LinkedBlockingQueue<>();
@@ -56,6 +58,23 @@ public class Main {
     if(reserved){
 
         submittedOrders.add(order);
+
+        try{
+
+            int customerId = databaseManager.saveCustomer(order.getCustomerName());
+
+           databaseManager.saveOrder(
+            order.getOrderId(),
+            customerId,
+            order.getProductId(),
+            order.getQuantity()
+        );
+
+
+        } catch (java.sql.SQLException e) {
+        System.out.println("Failed to save order: " + order.getOrderId());
+        e.printStackTrace();
+    }
 
         paymentProcessor.submitPayment(order);
     }
