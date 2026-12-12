@@ -79,6 +79,27 @@ public void savePayment(String orderId, double amount,
 
     }
 }
+
+public void saveDelivery(String orderId, String vehicleId,
+                         String deliveryStatus) throws SQLException {
+
+    String sql = "INSERT INTO deliveries " +
+                 "(order_id, vehicle_id, delivery_status) " +
+                 "VALUES (?, ?, ?)";
+
+    try (Connection connection = DatabaseConnection.getConnection();
+         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+        statement.setString(1, orderId);
+        statement.setString(2, vehicleId);
+        statement.setString(3, deliveryStatus);
+
+        statement.executeUpdate();
+
+        System.out.println("Delivery saved for order: " + orderId);
+
+    }
+}
 }
 
 
