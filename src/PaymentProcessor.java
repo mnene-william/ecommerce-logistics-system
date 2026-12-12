@@ -14,6 +14,8 @@ public class PaymentProcessor {
 
     private final BlockingQueue<CustomerOrder> warehouseQueue;
 
+    private final DatabaseManager databaseManager = new DatabaseManager();
+
 
     public PaymentProcessor(InventoryManager inventory, BlockingQueue<CustomerOrder> warehouseQueue){
 
