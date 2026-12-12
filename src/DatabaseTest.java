@@ -5,14 +5,16 @@ public class DatabaseTest {
 
     public static void main(String[] args) {
 
-        try (Connection connection =
-                DatabaseConnection.getConnection()) {
+        DatabaseManager manager = new DatabaseManager();
 
-            System.out.println("Successfully connected to MySQL!");
-            System.out.println("Database: " + connection.getCatalog());
+        try {
+
+            int customerId = manager.saveCustomer("Databse Test Customer");
+
+            System.out.println("Retrieved customer ID: " + customerId);
 
         } catch (SQLException e) {
-            System.out.println("Database connection failed!");
+            System.out.println("Customer test failed!");
             e.printStackTrace();
         }
     }
