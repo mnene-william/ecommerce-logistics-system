@@ -59,6 +59,26 @@ public void saveOrder(String orderId, int customerId,String productId, int quant
         e.printStackTrace();
     }
 }
+
+public void savePayment(String orderId, double amount,
+                        String paymentStatus) throws SQLException {
+
+    String sql = "INSERT INTO payments " +
+                 "(order_id, amount, payment_status) VALUES (?, ?, ?)";
+
+    try (Connection connection = DatabaseConnection.getConnection();
+         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+        statement.setString(1, orderId);
+        statement.setDouble(2, amount);
+        statement.setString(3, paymentStatus);
+
+        statement.executeUpdate();
+
+        System.out.println("Payment saved for order: " + orderId);
+
+    }
+}
 }
 
 

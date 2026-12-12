@@ -11,10 +11,12 @@ public class DatabaseTest {
 
             int customerId = manager.saveCustomer("Databse Test Customer");
 
-            System.out.println("Retrieved customer ID: " + customerId);
+            manager.saveOrder("TEST-001", customerId, "A", 2);
+
+            System.out.println("Customer and order saved successfuly!");
 
         } catch (SQLException e) {
-            System.out.println("Customer test failed!");
+            System.out.println("Test failed!");
             e.printStackTrace();
         }
     }
