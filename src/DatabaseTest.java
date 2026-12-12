@@ -9,11 +9,15 @@ public class DatabaseTest {
 
         try {
 
-            int customerId = manager.saveCustomer("Databse Test Customer");
+            int customerId = manager.saveCustomer("Full Databse Test");
 
-            manager.saveOrder("TEST-001", customerId, "A", 2);
+            manager.saveOrder("TEST-002", customerId, "A", 2);
 
-            System.out.println("Customer and order saved successfuly!");
+            manager.savePayment("TEST-002", 100.00, "SUCCESSFUL");
+
+            manager.saveDelivery("TEST-002", "Vehicle-1", "PENDING");
+
+            System.out.println("All database operations completed!");
 
         } catch (SQLException e) {
             System.out.println("Test failed!");
