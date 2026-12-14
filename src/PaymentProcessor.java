@@ -42,6 +42,25 @@ public class PaymentProcessor {
 
                 boolean paymentSuccessful = Math.random() < 0.9;
 
+                double productPrice = order.getProductId().equals("A") ? 1000.00 : 1500.00;
+
+                double amount = productPrice * order.getQuantity();
+
+                try {
+                    databaseManager.savePayment(
+                     order.getOrderId(),
+                     amount,
+                     paymentSuccessful ? "SUCCESSFUL" : "FAILED"
+                    );
+                } catch (java.sql.SQLException e) {
+                     System.out.println("Failed to record payment in database.");
+                     e.printStackTrace();
+                }
+
+
+
+                
+
 
                 if(paymentSuccessful){
 
