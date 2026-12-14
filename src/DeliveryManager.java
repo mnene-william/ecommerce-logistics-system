@@ -22,6 +22,8 @@ public class DeliveryManager{
 
     private final InventoryManager inventory;
 
+    private final DatabaseManager databaseManager = new  DatabaseManager();
+
 
     public DeliveryManager(BlockingQueue<CustomerOrder> deliveryQueue, InventoryManager inventory){
 
