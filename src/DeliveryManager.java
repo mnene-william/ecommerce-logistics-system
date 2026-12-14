@@ -67,8 +67,19 @@ public class DeliveryManager{
 
                                 vehicle.deliver(order);
 
+                                try {
+                                    databaseManager.saveDelivery(
+                                    order.getOrderId(),
+                                    vehicle.getVehicleId(),
+                                    "DELIVERED"
+                                );
 
-                            }
+                                } catch (java.sql.SQLException e) {
+                                  System.out.println("Failed to save delivery for: " + order.getOrderId());
+                                  e.printStackTrace();
+                                }
+
+}
                             else{
 
                                 System.out.println("Dispatch has been rejected: No valid reservation for " + order.getOrderId() );
